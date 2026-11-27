@@ -92,7 +92,26 @@ company); **CZ payments only** (any currency).
 
 .. code-block:: text
 
-   GET /c/<company>/<evidence>/<ID>/qrcode.png?size=200
+   GET /c/<company>/<evidence>/<ID>/qrcode.png?size=200&mode=outstanding
 
-``size`` is 1–1500 px; the server adds a quiet-zone margin for clean
-black/white contrast.
+``size`` sets the image dimension in pixels (1–1500); the server adds a
+quiet-zone margin for sharp black-and-white transitions. The default size
+is 200 px. Values above 1500 are capped at 1500; zero or negative values are
+ignored and the default size is used. A non-numeric value returns ``404``.
+
+``mode`` selects the amount encoded in the QR code:
+
+* ``outstanding`` (default) — the remaining amount to be paid,
+* ``total`` — the document's total amount.
+
+The amounts differ for a partially paid document; they are the same for an
+unpaid document. An unknown ``mode`` value silently falls back to
+``outstanding``.
+
+If a bank reports that the account does not match the recipient, check the
+company name. Some banks require the name to match the commercial register
+exactly, including formatting (for example, ``s. r. o.`` instead of
+``s.r.o.``).
+
+More information: `QR code for a document
+<https://podpora.flexibee.eu/cs/articles/4729213-qr-kod-dokladu>`_ (Czech).

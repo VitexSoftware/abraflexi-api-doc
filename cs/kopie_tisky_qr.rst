@@ -84,6 +84,25 @@ měna libovolná.
 
 .. code-block:: text
 
-   GET /c/<firma>/<evidence>/<ID>/qrcode.png?size=200
+   GET /c/<firma>/<evidence>/<ID>/qrcode.png?size=200&mode=outstanding
 
-``size`` 1–1500 px; server přidává okraj pro čisté černobílé přechody.
+Parametr ``size`` určuje rozměr obrázku v pixelech (1–1500); server přidává
+okraj, aby QR kód měl ostré černobílé přechody. Výchozí velikost je 200 px.
+Hodnota nad 1500 se omezí na 1500, nulová nebo záporná hodnota se ignoruje
+a použije se výchozí velikost. Nečíselná hodnota skončí chybou ``404``.
+
+Parametr ``mode`` určuje částku v QR kódu:
+
+* ``outstanding`` (výchozí) — zbývající částka k úhradě,
+* ``total`` — celková částka dokladu.
+
+U částečně uhrazeného dokladu se částky liší; u neuhrazeného dokladu jsou
+shodné. Neznámá hodnota ``mode`` se bez chyby nahradí výchozím režimem
+``outstanding``.
+
+Pokud banka při načtení hlásí neshodu účtu s příjemcem, ověřte název firmy.
+Některé banky vyžadují název přesně podle obchodního rejstříku, včetně
+formátování (např. ``s. r. o.`` místo ``s.r.o.``).
+
+Více informací: `QR kód dokladu
+<https://podpora.flexibee.eu/cs/articles/4729213-qr-kod-dokladu>`_.
